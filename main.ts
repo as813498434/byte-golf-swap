@@ -1,1 +1,3 @@
-import{readdirSync as r,readFileSync as f,writeFileSync as w}from"fs";let n=r("/input")[0];w("/output/"+n.slice(0,-2)+"out",(f("/input/"+n)+"").replace(/([^\n])([^\n])/gu,"$2$1"))
+import F from"fs";
+let[n]=F.readdirSync("/input"),p="/input/"+n;
+F.writeFileSync("/output/"+n.replace(/\.in$/,".out"),F.readFileSync(p,"utf8").split("\n").map(z=>[...z].map((c,i,v)=>v[i^1]??c).join``).join`\n`)
